@@ -258,7 +258,7 @@ def render_html_string(plans, data, summary, info):
     today_date = datetime.now().strftime("%Y년 %m월 %d일")
     company = info.get('company', '')
     manager = info.get('name', '담당자')
-    proposal_title = f"2026 {company} 임직원 건강검진 제안서" if company else "2026 기업 임직원 건강검진 제안서"
+    proposal_title = f"2027 {company} 임직원 건강검진 제안서" if company else "2027 기업 임직원 건강검진 제안서"
 
     def normalize_text(text):
         return re.sub(r'(선택)\s*(\d+)', r'\1 \2', str(text))
@@ -426,7 +426,7 @@ def render_html_string(plans, data, summary, info):
         <div class="page">
             <div class="cover-container">
                 <div class="cover-top">
-                    <div class="cover-top-title">2026 기업 임직원 건강검진 제안서</div>
+                    <div class="cover-top-title">2027 기업 임직원 건강검진 제안서</div>
                     <div class="cover-top-date">{datetime.now().strftime('%Y-%m-%d')}</div>
                 </div>
                 <div class="cover-middle">
@@ -610,7 +610,7 @@ def generate_excel_bytes(plans, data, summary, info):
     """엑셀 생성"""
     company = info.get('company', '기업')
     manager_name = info.get('name', '')
-    title_text = f"2026 {company} 임직원 건강검진 제안서"
+    title_text = f"2027 {company} 임직원 건강검진 제안서"
     
     wb = openpyxl.Workbook()
     
@@ -627,7 +627,7 @@ def generate_excel_bytes(plans, data, summary, info):
     ws_cover['E3'].alignment = Alignment(horizontal='right')
     ws_cover.merge_cells("E3:H3")
 
-    ws_cover['B15'] = "2026 임직원 건강검진 제안서"
+    ws_cover['B15'] = "2027 임직원 건강검진 제안서"
     ws_cover['B15'].font = Font(size=20, bold=True, color="333333")
     ws_cover['B15'].alignment = Alignment(horizontal='center', vertical='center')
     ws_cover.merge_cells("B15:H15")
